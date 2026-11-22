@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>Portal - SK Makabataan</title>
+        <title>Portal - SK Poblacion</title>
 
         <!-- Fonts -->
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
                     <div class="w-24 h-24 rounded-full bg-white flex items-center justify-center text-sk-green font-bold text-4xl shadow-2xl border-4 border-sk-yellow group-hover:scale-105 transition-transform duration-300">
                         SK
                     </div>
-                    <h2 class="text-white font-bold text-2xl tracking-wide mt-3 drop-shadow-md">Brgy. Makabataan</h2>
+                    <h2 class="text-white font-bold text-2xl tracking-wide mt-3 drop-shadow-md">Brgy. Poblacion</h2>
                     <p class="text-sk-lightyellow text-sm font-medium tracking-widest uppercase">Youth Portal</p>
                 </a>
             </div>
