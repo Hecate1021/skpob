@@ -20,6 +20,7 @@
 @php
     $user = Auth::user();
     $isDashboard = request()->routeIs('dashboard');
+    $isSkId = request()->routeIs('sk_id.*');
     $isEvents = request()->routeIs('events.*');
     $isSettings = request()->routeIs('profile.*');
 
@@ -63,6 +64,10 @@
                 <a href="{{ route('dashboard') }}"
                     class="{{ $navItem }} {{ $isDashboard ? $navActive : $navIdle }}">
                     <i class="fas fa-house w-5 text-center"></i> Dashboard
+                </a>
+                <a href="{{ route('sk_id.apply') }}"
+                    class="{{ $navItem }} {{ $isSkId ? $navActive : $navIdle }}">
+                    <i class="fas fa-id-card w-5 text-center"></i> My SK ID
                 </a>
                 <a href="{{ route('events.my') }}"
                     class="{{ $navItem }} {{ $isEvents ? $navActive : $navIdle }}">

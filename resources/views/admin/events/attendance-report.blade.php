@@ -158,7 +158,14 @@
                             @endif
                         </td>
                         <td>{{ $registration->attended_at?->format('h:i A') ?? '—' }}</td>
-                        <td style="width: 140px;"></td>
+                        <td style="width: 140px;">
+                            @if ($registration->user->latestSkIdRequest?->signature_path)
+                                <div style="width: 130px; height: 40px; overflow: hidden; display: flex; align-items: center;">
+                                    <img src="{{ asset($registration->user->latestSkIdRequest->signature_path) }}" alt="Signature"
+                                        style="display: block; max-height: 40px; max-width: 130px; width: auto; height: auto; object-fit: contain; object-position: left center;">
+                                </div>
+                            @endif
+                        </td>
                     </tr>
                 @empty
                     <tr>

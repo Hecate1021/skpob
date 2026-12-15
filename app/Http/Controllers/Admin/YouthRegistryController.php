@@ -10,11 +10,8 @@ class YouthRegistryController extends Controller
 {
     public function index(Request $request)
     {
-        $query = User::query();
-
-        // Optional: If you have an admin role column (like 'is_admin' or 'role'),
-        // you can exclude admins from this list. For example:
-        // $query->where('role', 'user');
+        // Only youth accounts. Admin accounts are not part of the registry.
+        $query = User::where('role', 'kabataan');
 
         if ($request->filled('search')) {
             $search = $request->input('search');

@@ -123,6 +123,33 @@
             sidebar.classList.toggle('-translate-x-full');
             if (backdrop) backdrop.classList.toggle('hidden');
         }
+
+        // Open and close the shared modals
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (!document.querySelector('[data-modal]:not(.hidden)')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('[data-modal]:not(.hidden)').forEach(function (m) {
+                    closeModal(m.id);
+                });
+            }
+        });
     </script>
 
     @stack('scripts')

@@ -58,6 +58,8 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
         Auth::login($user);
-        return redirect(route('dashboard', absolute: false));
+
+        // New youths go straight to the SK ID details page
+        return redirect()->route('sk_id.apply')->with('success', 'Welcome! Please complete your SK ID details.');
     }
 }

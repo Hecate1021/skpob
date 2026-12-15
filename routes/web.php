@@ -36,8 +36,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Fetch the user's latest ID request
         $skId = \App\Models\SkIdRequest::where('user_id', auth()->id())->latest()->first();
+
+        // A youth without an active ID request goes to the SK ID details page
+        if (! $skId || $skId->status === 'rejected') {
+            return redirect()->route('sk_id.apply');
+        }
+
         return view('dashboard', compact('skId'));
     })->name('dashboard');
+
+    // SK ID details page shown after registration
+    Route::get('/sk-id/apply', [App\Http\Controllers\User\SkIdController::class, 'create'])->name('sk_id.apply');
 
     // SK ID Routes
     Route::post('/sk-id/submit', [App\Http\Controllers\User\SkIdController::class, 'store'])->name('sk_id.store');

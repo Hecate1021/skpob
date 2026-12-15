@@ -126,12 +126,18 @@
                                 <div style="width: 120px; min-width: 120px; max-width: 120px;" class="flex flex-col items-center shrink-0">
 
                                     <!-- Photo -->
-                                    <div style="width: 115px; height: 120px; min-width: 115px; min-height: 120px;" class="bg-[#d9f99d] rounded-lg overflow-hidden border border-gray-800 shadow-sm">
+                                    <div style="width: 115px; height: 98px; min-width: 115px; min-height: 98px;" class="bg-[#d9f99d] rounded-lg overflow-hidden border border-gray-800 shadow-sm">
                                         <img src="{{ asset($skId->id_photo_path) }}" alt="Photo" class="w-full h-full object-cover">
                                     </div>
 
-                                    <!-- New Signature Block Under Photo -->
-                                    <div class="w-full flex flex-col items-center mt-3">
+                                    <!-- Signature Block Under Photo -->
+                                    <div class="w-full flex flex-col items-center mt-1">
+                                        @if ($skId->signature_path)
+                                            <div class="w-[118px] h-[52px] overflow-hidden flex items-end justify-center">
+                                                <img src="{{ asset($skId->signature_path) }}" alt="Signature"
+                                                    class="max-w-[118px] max-h-[52px] w-auto h-auto object-contain block">
+                                            </div>
+                                        @endif
                                         <div class="w-[100px] border-b-[1.5px] border-gray-600"></div>
                                         <p class="text-[11px] text-gray-800 font-normal mt-0.5">Signature</p>
                                     </div>
@@ -149,7 +155,7 @@
                                         <!-- Demographics -->
                                         <div class="flex flex-col gap-1">
                                             <div class="leading-none mt-0.5">
-                                                <p class="text-[11px] text-gray-800 font-normal mb-0.5">Date of Birth</p>
+                                                                <p class="text-[11px] text-gray-800 font-normal mb-0.5">Date of Birth</p>
                                                 <p class="text-[12px] font-bold text-black">{{ $skId->dob->format('F d, Y') }}</p>
                                             </div>
                                             <div class="leading-none mt-1">
