@@ -7,8 +7,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('header_title', 'Kabataan Portal') - SK Brgy. Poblacion</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/logo.jpg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
 
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -47,7 +47,7 @@
                 <a href="{{ route('landing') }}" class="flex items-center gap-3 min-w-0">
                     <div
                         class="w-10 h-10 shrink-0 rounded-full bg-white flex items-center justify-center border-2 border-sk-yellow overflow-hidden">
-                        <img src="{{ asset('images/logo.jpg') }}" alt="SK Logo" class="w-full h-full object-cover">
+                        <img src="{{ asset('images/logo.png') }}" alt="SK Logo" class="w-full h-full object-cover">
                     </div>
                     <div class="flex flex-col min-w-0">
                         <span class="font-bold text-base leading-tight text-sk-yellow truncate">Poblacion</span>

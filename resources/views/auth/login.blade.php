@@ -2,6 +2,11 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
+    <div class="text-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">Welcome Back</h1>
+        <p class="text-sm text-gray-500 mt-1">Sign in to your youth account</p>
+    </div>
+
     <form method="POST" action="{{ route('login') }}" class="space-y-6">
         @csrf
 
@@ -29,7 +34,7 @@
 
         <!-- Actions -->
         <div class="flex flex-col gap-4 mt-8">
-            <x-primary-button class="w-full">
+            <x-primary-button class="w-full justify-center bg-sk-green hover:bg-sk-darkgreen focus:ring-sk-green">
                 {{ __('Log in') }}
             </x-primary-button>
 

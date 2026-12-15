@@ -22,7 +22,7 @@ class StructuredData
             'name' => 'Sangguniang Kabataan of Barangay Poblacion',
             'alternateName' => 'SK Barangay Poblacion',
             'url' => route('landing'),
-            'logo' => asset('images/logo.jpg'),
+            'logo' => asset('images/logo.png'),
             'description' => 'The official youth council of Barangay Poblacion, Lake Sebu, South Cotabato. We run youth programs, events and the official SK ID.',
             'address' => [
                 '@type' => 'PostalAddress',

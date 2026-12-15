@@ -111,7 +111,7 @@
 
                             <!-- Header -->
                             <div class="flex items-center justify-center gap-3 mb-2 shrink-0 overflow-hidden pr-6">
-                                <img src="{{ asset('images/logo.jpg') }}" alt="Logo"
+                                <img src="{{ asset('images/logo.png') }}" alt="Logo"
                                      style="width: 45px; height: 45px; min-width: 45px; max-width: 45px;"
                                      class="rounded-full object-cover shadow-sm border border-gray-200">
                                 <div class="leading-tight shrink-0 text-center">

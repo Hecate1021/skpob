@@ -5,7 +5,7 @@
 
             <!-- Logo -->
             <div class="flex-shrink-0 flex items-center gap-3">
-                <img src="{{ asset('images/logo.jpg') }}" alt="SK Logo" class="w-12 h-12 rounded-full shadow-md border-2 border-sk-yellow object-contain bg-white">
+                <img src="{{ asset('images/logo.png') }}" alt="SK Logo" class="w-12 h-12 rounded-full shadow-md border-2 border-sk-yellow object-contain bg-white">
                 <div>
                     <h1 class="font-bold text-xl text-sk-darkgreen leading-tight">Brgy. Poblacion</h1>
                     <p class="text-[11px] text-gray-500 font-bold tracking-widest uppercase">Sangguniang Kabataan</p>

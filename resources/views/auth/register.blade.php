@@ -1,4 +1,9 @@
 <x-guest-layout>
+    <div class="text-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">Create Your Account</h1>
+        <p class="text-sm text-gray-500 mt-1">Join the SK Poblacion youth portal</p>
+    </div>
+
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
@@ -21,7 +26,7 @@
             </div>
             <div>
                 <x-input-label for="gender" value="Gender" />
-                <select id="gender" name="gender" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                <select id="gender" name="gender" class="block mt-1 w-full border-gray-300 focus:border-sk-green focus:ring-sk-green rounded-md shadow-sm" required>
                     <option value="">Select...</option>
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
@@ -31,7 +36,7 @@
 
         <div class="mb-4">
             <x-input-label for="sitio" value="Sitio / Purok (Brgy. Poblacion)" />
-            <select id="sitio" name="sitio" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+            <select id="sitio" name="sitio" class="block mt-1 w-full border-gray-300 focus:border-sk-green focus:ring-sk-green rounded-md shadow-sm" required>
                 <option value="">Select...</option>
                 <option value="Purok Ilang-Ilang 1">Purok Ilang-Ilang 1</option>
                 <option value="Purok Ilang-Ilang 2">Purok Ilang-Ilang 2</option>
@@ -67,7 +72,7 @@
             <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md" href="{{ route('login') }}">
                 Already registered?
             </a>
-            <x-primary-button class="ms-4">
+            <x-primary-button class="ms-4 bg-sk-green hover:bg-sk-darkgreen focus:ring-sk-green">
                 Register
             </x-primary-button>
         </div>
