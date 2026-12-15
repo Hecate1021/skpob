@@ -59,11 +59,13 @@
                             <p class="text-gray-600 text-sm mb-4 flex-grow line-clamp-3">
                                 {{ $project->description }}
                             </p>
-                            <div
-                                class="mb-4 flex items-center gap-2 text-[11px] sm:text-xs font-semibold {{ $project->isRegistrationOpen() ? 'text-emerald-700' : 'text-gray-500' }}">
-                                <i class="fas fa-clock"></i>
-                                <span>Registration: {{ $project->registrationWindowLabel() }}</span>
-                            </div>
+                            @unless ($project->isCompleted())
+                                <div
+                                    class="mb-4 flex items-center gap-2 text-[11px] sm:text-xs font-semibold {{ $project->isRegistrationOpen() ? 'text-emerald-700' : 'text-gray-500' }}">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Registration: {{ $project->registrationWindowLabel() }}</span>
+                                </div>
+                            @endunless
                             <button class="read-more-btn mt-auto w-full inline-flex items-center justify-center gap-2 rounded-lg bg-green-50 px-4 py-2.5 text-sm font-bold text-sk-green hover:bg-sk-green hover:text-white transition-colors"
                                 data-title="{{ $project->title }}"
                                 data-desc="{{ $project->description }}"

@@ -29,6 +29,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Dynamic dashboard passing the SK ID application status
     Route::get('/dashboard', function () {
+        // Admin users go to the admin dashboard
+        if (auth()->user()->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
         // Fetch the user's latest ID request
         $skId = \App\Models\SkIdRequest::where('user_id', auth()->id())->latest()->first();
         return view('dashboard', compact('skId'));
@@ -36,11 +41,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // SK ID Routes
     Route::post('/sk-id/submit', [App\Http\Controllers\User\SkIdController::class, 'store'])->name('sk_id.store');
+    Route::put('/sk-id/update', [App\Http\Controllers\User\SkIdController::class, 'update'])->name('sk_id.update');
     Route::post('/sk-id/replace', [App\Http\Controllers\User\SkIdController::class, 'requestReplacement'])->name('sk_id.replace');
-
-    Route::post('/sk-id/submit', [App\Http\Controllers\User\SkIdController::class, 'store'])->name('sk_id.store');
-Route::put('/sk-id/update', [App\Http\Controllers\User\SkIdController::class, 'update'])->name('sk_id.update'); // NEW
-Route::post('/sk-id/replace', [App\Http\Controllers\User\SkIdController::class, 'requestReplacement'])->name('sk_id.replace');
 
     // Event registration (login is required)
     Route::get('/my-events', [App\Http\Controllers\User\EventRegistrationController::class, 'index'])->name('events.my');
@@ -88,6 +90,7 @@ Route::put('/projects/{project}', [App\Http\Controllers\Admin\ProjectController:
 
     // Event registrations & attendance
     Route::get('/events/{project}/registrations', [App\Http\Controllers\Admin\EventRegistrationController::class, 'index'])->name('events.registrations');
+    Route::get('/events/{project}/attendance-report', [App\Http\Controllers\Admin\EventRegistrationController::class, 'report'])->name('events.attendance_report');
     Route::post('/events/{project}/attendance', [App\Http\Controllers\Admin\EventRegistrationController::class, 'mark'])->name('events.attendance');
     Route::put('/events/{project}/registrations/{registration}', [App\Http\Controllers\Admin\EventRegistrationController::class, 'update'])->name('events.registrations.update');
 

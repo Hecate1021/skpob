@@ -28,12 +28,9 @@
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Status</label>
-                    <select name="status" required class="w-full rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20">
-                        <option value="upcoming" {{ (old('status', $project->status) == 'upcoming') ? 'selected' : '' }}>Upcoming</option>
-                        <option value="ongoing" {{ (old('status', $project->status) == 'ongoing') ? 'selected' : '' }}>Ongoing</option>
-                        <option value="completed" {{ (old('status', $project->status) == 'completed') ? 'selected' : '' }}>Completed</option>
-                    </select>
-                    @error('status') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                    <div class="w-full rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-600">
+                        <i class="fas fa-magic text-sk-green mr-1"></i> {{ ucfirst($project->status) }} (set from the event date)
+                    </div>
                 </div>
             </div>
 
@@ -48,7 +45,7 @@
                     <input type="date" name="registration_end" value="{{ old('registration_end', $project->registration_end?->format('Y-m-d')) }}" required class="w-full rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20">
                     @error('registration_end') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                 </div>
-                <p class="col-span-2 text-[11px] text-gray-500">Youths can register only between these dates.</p>
+                <p class="col-span-2 text-[11px] text-gray-500">Youths can register only between these dates. A finished event takes no registrations.</p>
             </div>
 
             <div class="p-4 bg-gray-50 rounded-lg border border-gray-200 flex gap-6 items-center">

@@ -75,12 +75,14 @@
                             {{ $project->description }}
                         </p>
 
-                        <!-- Registration Window -->
-                        <div
-                            class="mb-4 flex items-center gap-2 text-[11px] sm:text-xs font-semibold {{ $project->isRegistrationOpen() ? 'text-emerald-700' : 'text-gray-500' }}">
-                            <i class="fas fa-clock"></i>
-                            <span>Registration: {{ $project->registrationWindowLabel() }}</span>
-                        </div>
+                        <!-- Registration Window (hidden once the event is completed) -->
+                        @unless ($project->isCompleted())
+                            <div
+                                class="mb-4 flex items-center gap-2 text-[11px] sm:text-xs font-semibold {{ $project->isRegistrationOpen() ? 'text-emerald-700' : 'text-gray-500' }}">
+                                <i class="fas fa-clock"></i>
+                                <span>Registration: {{ $project->registrationWindowLabel() }}</span>
+                            </div>
+                        @endunless
 
                         <!-- Replace the existing button with this: -->
                         <button

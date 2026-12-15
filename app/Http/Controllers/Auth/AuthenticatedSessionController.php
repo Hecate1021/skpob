@@ -27,13 +27,23 @@ class AuthenticatedSessionController extends Controller
     $request->authenticate();
     $request->session()->regenerate();
 
-    // Check the role using the helper method we created
+    $intended = $request->session()->pull('url.intended');
+
+    // Admin always goes to the admin dashboard, unless they asked for an admin page
     if ($request->user()->isAdmin()) {
-        return redirect()->intended(route('admin.dashboard', absolute: false));
+        if ($intended && str_starts_with($intended, url('/admin'))) {
+            return redirect()->to($intended);
+        }
+
+        return redirect()->route('admin.dashboard');
     }
 
-    // Regular youth get sent to the standard dashboard
-    return redirect()->intended(route('dashboard', absolute: false));
+    // Regular youth goes to the user dashboard, unless they asked for a user page
+    if ($intended && ! str_starts_with($intended, url('/admin'))) {
+        return redirect()->to($intended);
+    }
+
+    return redirect()->route('dashboard');
 }
 
     /**

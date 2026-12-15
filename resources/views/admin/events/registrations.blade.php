@@ -20,10 +20,16 @@
                     Registration: <span class="font-bold">{{ $project->registrationWindowLabel() }}</span>
                 </p>
             </div>
-            <span class="inline-block px-3 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full
-                {{ $project->isRegistrationOpen() ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-600' }}">
-                {{ $project->isRegistrationOpen() ? 'Registration open' : 'Registration closed' }}
-            </span>
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-block px-3 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full
+                    {{ $project->isRegistrationOpen() ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-600' }}">
+                    {{ $project->isRegistrationOpen() ? 'Registration open' : 'Registration closed' }}
+                </span>
+                <a href="{{ route('admin.events.attendance_report', $project) }}" target="_blank"
+                    class="inline-flex items-center px-3 py-2 text-xs font-bold rounded-lg bg-sk-green text-white hover:bg-sk-darkgreen transition-colors shadow-sm">
+                    <i class="fas fa-print mr-2"></i> Print Attendance Report
+                </a>
+            </div>
         </div>
 
         <div class="grid grid-cols-3 gap-2 sm:gap-4 mt-5 sm:mt-6">

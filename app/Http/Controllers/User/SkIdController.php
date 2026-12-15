@@ -26,8 +26,7 @@ class SkIdController extends Controller
         // Auto-fills personal data from the User table into the ID Request
         $user = Auth::user();
 
-        SkIdRequest::create([
-            'user_id' => $user->id,
+        $data = [
             'first_name' => $user->first_name,
             'last_name' => $user->last_name,
             'dob' => $user->dob,
@@ -39,7 +38,21 @@ class SkIdController extends Controller
             'emergency_contact_address' => $request->emergency_contact_address,
             'id_photo_path' => $photoPath,
             'status' => 'pending',
-        ]);
+        ];
+
+        // Stop duplicate records: reuse an active request if it already exists
+        $existing = SkIdRequest::where('user_id', $user->id)
+            ->whereIn('status', ['pending', 'approved', 'printed'])
+            ->latest()
+            ->first();
+
+        if ($existing) {
+            $existing->update($data);
+
+            return back()->with('success', 'SK ID application updated successfully!');
+        }
+
+        SkIdRequest::create($data + ['user_id' => $user->id]);
 
         return back()->with('success', 'SK ID application submitted successfully!');
     }

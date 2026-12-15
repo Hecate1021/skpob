@@ -21,8 +21,12 @@ class EventRegistrationController extends Controller
         $joinedIds = $registrations->where('status', '!=', 'cancelled')->pluck('project_id');
 
         // Events that are still accepting sign ups and not yet joined
+        // (a finished event has a past event date, so it drops out here)
         $openEvents = Project::whereNotIn('id', $joinedIds)
-            ->where('status', '!=', 'completed')
+            ->where(function ($query) {
+                $query->whereNull('event_date')
+                    ->orWhereDate('event_date', '>=', today()->toDateString());
+            })
             ->orderBy('event_date')
             ->get()
             ->filter(fn (Project $project) => $project->isRegistrationOpen())

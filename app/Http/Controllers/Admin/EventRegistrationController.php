@@ -32,6 +32,22 @@ class EventRegistrationController extends Controller
         return view('admin.events.registrations', compact('project', 'registrations', 'total', 'attended'));
     }
 
+    // Printable attendance report of one event
+    public function report(Project $project)
+    {
+        $registrations = $project->registrations()
+            ->with(['user.latestSkIdRequest'])
+            ->orderBy('status')
+            ->get()
+            ->sortBy(fn ($r) => $r->user?->name ?? '')
+            ->values();
+
+        $total = $registrations->count();
+        $attended = $registrations->where('status', 'attended')->count();
+
+        return view('admin.events.attendance-report', compact('project', 'registrations', 'total', 'attended'));
+    }
+
     // Scan the QR code of the ID and record the attendance
     public function mark(Request $request, Project $project)
     {

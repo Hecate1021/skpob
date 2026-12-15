@@ -28,7 +28,6 @@ class ProjectController extends Controller
             'event_date' => 'required|date',
             'registration_start' => 'required|date',
             'registration_end' => 'required|date|after_or_equal:registration_start',
-            'status' => 'required|in:upcoming,ongoing,completed',
             'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
 
@@ -46,7 +45,6 @@ class ProjectController extends Controller
             'event_date' => $request->event_date,
             'registration_start' => $request->registration_start,
             'registration_end' => $request->registration_end,
-            'status' => $request->status,
             'image_path' => $imagePath,
         ]);
 
@@ -66,11 +64,11 @@ class ProjectController extends Controller
             'event_date' => 'required|date',
             'registration_start' => 'required|date',
             'registration_end' => 'required|date|after_or_equal:registration_start',
-            'status' => 'required|in:upcoming,ongoing,completed',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
 
-        $project->fill($request->only(['title', 'description', 'event_date', 'registration_start', 'registration_end', 'status']));
+        // The status is not filled here. The model works it out from the event date.
+        $project->fill($request->only(['title', 'description', 'event_date', 'registration_start', 'registration_end']));
 
         if ($request->hasFile('image')) {
             // Delete old image

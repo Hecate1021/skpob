@@ -23,16 +23,69 @@ class Project extends Model
         'registration_end' => 'date',
     ];
 
+    // Keep the stored status in step with the event date
+    protected static function booted(): void
+    {
+        static::saving(function (Project $project) {
+            $project->attributes['status'] = $project->deriveStatus();
+        });
+    }
+
     // Everyone who signed up for this event
     public function registrations()
     {
         return $this->hasMany(EventRegistration::class);
     }
 
+    /**
+     * Status from the event date:
+     * before the date = upcoming, on the date = ongoing, after = completed.
+     */
+    public function deriveStatus(): string
+    {
+        if (! $this->event_date) {
+            return $this->attributes['status'] ?? 'upcoming';
+        }
+
+        $today = today();
+
+        if ($this->event_date->lt($today)) {
+            return 'completed';
+        }
+
+        if ($this->event_date->isSameDay($today)) {
+            return 'ongoing';
+        }
+
+        return 'upcoming';
+    }
+
+    // The status shown on every page. It never goes stale.
+    public function getStatusAttribute(): string
+    {
+        return $this->deriveStatus();
+    }
+
+    public function isUpcoming(): bool
+    {
+        return $this->status === 'upcoming';
+    }
+
+    public function isOngoing(): bool
+    {
+        return $this->status === 'ongoing';
+    }
+
+    public function isCompleted(): bool
+    {
+        return $this->status === 'completed';
+    }
+
     // True while the registration window is open (today is inside it)
     public function isRegistrationOpen(): bool
     {
-        if ($this->status === 'completed') {
+        // A finished event never takes registrations
+        if ($this->isCompleted()) {
             return false;
         }
 

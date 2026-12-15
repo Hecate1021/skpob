@@ -26,12 +26,9 @@
                     </div>
                     <div>
                         <label class="block text-sm font-bold text-gray-700 mb-1">Status</label>
-                        <select name="status" required class="w-full rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20">
-                            <option value="upcoming" {{ old('status') == 'upcoming' ? 'selected' : '' }}>Upcoming</option>
-                            <option value="ongoing" {{ old('status') == 'ongoing' ? 'selected' : '' }}>Ongoing</option>
-                            <option value="completed" {{ old('status') == 'completed' ? 'selected' : '' }}>Completed</option>
-                        </select>
-                        @error('status') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                        <div class="w-full rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-600">
+                            <i class="fas fa-magic text-sk-green mr-1"></i> Set from the event date
+                        </div>
                     </div>
                 </div>
 
@@ -46,7 +43,7 @@
                         <input type="date" name="registration_end" value="{{ old('registration_end') }}" required class="w-full rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20">
                         @error('registration_end') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                     </div>
-                    <p class="col-span-2 text-[11px] text-gray-500">Youths can register only between these dates.</p>
+                    <p class="col-span-2 text-[11px] text-gray-500">Youths can register only between these dates. A finished event takes no registrations.</p>
                 </div>
 
                 <div>
@@ -111,6 +108,9 @@
                                     <div class="flex flex-col sm:flex-row sm:justify-end gap-2">
                                     <a href="{{ route('admin.events.registrations', $project) }}" class="px-3 py-1.5 bg-gray-800 text-white rounded hover:bg-black text-xs font-bold transition text-center">
                                         <i class="fas fa-users mr-1"></i>{{ $project->registrations_count }} Registered
+                                    </a>
+                                    <a href="{{ route('admin.events.attendance_report', $project) }}" target="_blank" class="px-3 py-1.5 bg-sk-green text-white rounded hover:bg-sk-darkgreen text-xs font-bold transition text-center">
+                                        <i class="fas fa-print mr-1"></i>Report
                                     </a>
                                     <a href="{{ route('admin.projects.edit', $project) }}" class="px-3 py-1.5 bg-amber-100 text-amber-700 rounded hover:bg-amber-200 text-xs font-bold transition text-center">Edit</a>
 

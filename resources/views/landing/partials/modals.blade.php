@@ -110,8 +110,8 @@
                 <p id="project-modal-desc"
                     class="text-gray-600 text-sm sm:text-base leading-relaxed whitespace-pre-wrap overflow-y-auto max-h-[160px] sm:max-h-[240px] pr-2 custom-scrollbar"></p>
 
-                <!-- Event Registration Block -->
-                <div class="mt-5 pt-4 border-t border-gray-100">
+                <!-- Event Registration Block (hidden once the event is completed) -->
+                <div id="project-modal-reg-block" class="mt-5 pt-4 border-t border-gray-100">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Event Registration</h4>
                     <p id="project-modal-reg-window" class="text-sm font-bold text-gray-800"></p>
 
@@ -159,8 +159,14 @@
         const loginNote = document.getElementById('project-modal-reg-login');
         const registeredNote = document.getElementById('project-modal-reg-registered');
         const closedNote = document.getElementById('project-modal-reg-closed');
+        const regBlock = document.getElementById('project-modal-reg-block');
 
         if (!windowEl || !form) return;
+
+        // A completed event shows no registration block at all
+        if (regBlock) {
+            regBlock.classList.toggle('hidden', button.dataset.status === 'completed');
+        }
 
         windowEl.textContent = windowLabel ? ('Registration: ' + windowLabel) : 'No registration period set for this event.';
 
