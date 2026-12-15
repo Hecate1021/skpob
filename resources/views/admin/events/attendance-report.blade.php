@@ -69,9 +69,14 @@
         .stat.ok strong { color: #047857; }
         .stat.miss { background: #fffbeb; border-color: #fde68a; }
         .stat.miss strong { color: #b45309; }
-        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-        th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; font-size: 12px; vertical-align: top; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; table-layout: fixed; }
+        th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; font-size: 12px; vertical-align: middle; overflow: hidden; }
         th { background: #f3f4f6; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #4b5563; }
+        tbody tr { height: 58px; }
+        tbody td { height: 58px; max-height: 58px; line-height: 1.35; white-space: nowrap; text-overflow: ellipsis; }
+        tbody td.sig-cell { padding-top: 6px; padding-bottom: 6px; }
+        .sig-box { width: 100%; height: 40px; overflow: hidden; display: flex; align-items: center; justify-content: flex-start; }
+        .sig-box img { display: block; max-height: 40px; max-width: 100%; width: auto; height: auto; object-fit: contain; object-position: left center; }
         td.mono { font-family: monospace; font-size: 11px; }
         .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
         .tag-yes { background: #d1fae5; color: #047857; }
@@ -134,13 +139,13 @@
         <table>
             <thead>
                 <tr>
-                    <th style="width: 28px;">#</th>
-                    <th>Name</th>
-                    <th>Contact Number</th>
-                    <th>SK ID Number</th>
-                    <th>Attendance</th>
-                    <th>Time In</th>
-                    <th>Signature</th>
+                    <th style="width: 36px;">#</th>
+                    <th style="width: 24%;">Name</th>
+                    <th style="width: 15%;">Contact Number</th>
+                    <th style="width: 18%;">SK ID Number</th>
+                    <th style="width: 12%;">Attendance</th>
+                    <th style="width: 11%;">Time In</th>
+                    <th style="width: 18%;">Signature</th>
                 </tr>
             </thead>
             <tbody>
@@ -158,11 +163,10 @@
                             @endif
                         </td>
                         <td>{{ $registration->attended_at?->format('h:i A') ?? '—' }}</td>
-                        <td style="width: 140px;">
+                        <td class="sig-cell">
                             @if ($registration->user->latestSkIdRequest?->signature_path)
-                                <div style="width: 130px; height: 40px; overflow: hidden; display: flex; align-items: center;">
-                                    <img src="{{ asset($registration->user->latestSkIdRequest->signature_path) }}" alt="Signature"
-                                        style="display: block; max-height: 40px; max-width: 130px; width: auto; height: auto; object-fit: contain; object-position: left center;">
+                                <div class="sig-box">
+                                    <img src="{{ asset($registration->user->latestSkIdRequest->signature_path) }}" alt="Signature">
                                 </div>
                             @endif
                         </td>
