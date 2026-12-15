@@ -2,7 +2,7 @@
 
 <div id="{{ $id }}" data-modal onclick="closeModal('{{ $id }}')"
     class="fixed inset-0 z-[100] hidden items-center justify-center p-3 sm:p-4 bg-gray-900/60 backdrop-blur-sm overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl w-full {{ $maxWidth }} my-6 max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
+    <div class="bg-white rounded-2xl shadow-2xl w-full {{ $maxWidth }} my-4 max-h-[94vh] flex flex-col" onclick="event.stopPropagation()">
         <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-gray-100 shrink-0">
             <h3 class="font-bold text-gray-900 text-base sm:text-lg truncate">{{ $title }}</h3>
             <button type="button" onclick="closeModal('{{ $id }}')" aria-label="Close"

@@ -85,7 +85,7 @@
     </div>
 
     <!-- Create Modal -->
-    <x-modal id="modal-create" title="Add New Project" maxWidth="max-w-4xl">
+    <x-modal id="modal-create" title="Add New Project" maxWidth="max-w-5xl">
         <form action="{{ route('admin.projects.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
             @csrf
             <input type="hidden" name="_modal" value="modal-create">
@@ -137,8 +137,8 @@
 
             <div>
                 <label class="block text-sm font-bold text-gray-700 mb-1">Description</label>
-                <textarea name="description" rows="8" required
-                    class="w-full min-h-[180px] rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20 leading-relaxed" placeholder="Write the full details about the event...">{{ old('description') }}</textarea>
+                <textarea name="description" rows="10" required
+                    class="w-full min-h-[260px] rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20 leading-relaxed text-base" placeholder="Write the full details about the event...">{{ old('description') }}</textarea>
                 @error('description') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
             </div>
 
@@ -151,7 +151,7 @@
 
     <!-- Edit Modals -->
     @foreach($projects as $project)
-        <x-modal id="modal-edit-{{ $project->id }}" title="Edit Project: {{ $project->title }}" maxWidth="max-w-4xl">
+        <x-modal id="modal-edit-{{ $project->id }}" title="Edit Project: {{ $project->title }}" maxWidth="max-w-5xl">
             <form action="{{ route('admin.projects.update', $project) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                 @csrf
                 @method('PUT')
@@ -205,8 +205,8 @@
 
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Description</label>
-                    <textarea name="description" id="edit-description-{{ $project->id }}" rows="8" required
-                        class="w-full min-h-[180px] rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20 leading-relaxed"></textarea>
+                    <textarea name="description" id="edit-description-{{ $project->id }}" rows="10" required
+                        class="w-full min-h-[260px] rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20 leading-relaxed text-base"></textarea>
                 </div>
 
                 <div class="flex justify-end gap-3 pt-3">
@@ -235,7 +235,7 @@
     // Grow the description box so the full text is visible without a small inner scroll
     function autoGrow(el) {
         el.style.height = 'auto';
-        el.style.height = Math.max(180, el.scrollHeight) + 'px';
+        el.style.height = Math.max(260, el.scrollHeight) + 'px';
     }
 
     document.querySelectorAll('#modal-create textarea, textarea[id^="edit-description-"]').forEach(function (el) {
