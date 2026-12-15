@@ -3,12 +3,6 @@
 @section('header_title', 'Manage SK ID Requests')
 
 @section('content')
-    @if(session('success'))
-        <div class="bg-emerald-100 border-l-4 border-sk-green text-emerald-800 p-4 mb-6 rounded shadow-sm">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 overflow-hidden">
        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 border-b pb-4">
             <h3 class="font-bold text-gray-800 text-lg">Applicant Queue</h3>

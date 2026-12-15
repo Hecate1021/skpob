@@ -3,12 +3,6 @@
 @section('header_title', 'Manage Public Disclosures')
 
 @section('content')
-    @if(session('success'))
-        <div class="bg-emerald-100 border-l-4 border-sk-green text-emerald-800 p-4 mb-6 rounded shadow-sm">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <!-- Upload Form -->
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 h-fit">

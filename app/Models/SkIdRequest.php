@@ -23,4 +23,28 @@ class SkIdRequest extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    // Official ID number printed on the card and inside the QR code (e.g. SKPOB-26-0001)
+    public function idNumber(): string
+    {
+        return 'SKPOB-' . $this->created_at->format('y') . '-' . str_pad($this->id, 4, '0', STR_PAD_LEFT);
+    }
+
+    // Find the ID record from the text the QR scanner reads
+    public static function findByQrPayload(string $payload): ?self
+    {
+        $code = strtoupper(preg_replace('/\s+/', '', trim($payload)));
+
+        if (! preg_match('/^SKPOB-(\d{2})-(\d{4})$/', $code, $matches)) {
+            return null;
+        }
+
+        $request = static::find((int) $matches[2]);
+
+        if (! $request || $request->created_at->format('y') !== $matches[1]) {
+            return null;
+        }
+
+        return $request;
+    }
 }

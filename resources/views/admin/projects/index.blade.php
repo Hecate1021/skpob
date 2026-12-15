@@ -3,11 +3,6 @@
 @section('header_title', 'Manage Projects & Events')
 
 @section('content')
-    @if(session('success'))
-        <div class="bg-emerald-100 border-l-4 border-sk-green text-emerald-800 p-4 mb-6 rounded shadow-sm">
-            {{ session('success') }}
-        </div>
-    @endif
 
     <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
         <!-- Create Form -->
@@ -23,7 +18,7 @@
                     @error('title') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                 </div>
 
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-bold text-gray-700 mb-1">Event Date</label>
                         <input type="date" name="event_date" value="{{ old('event_date') }}" required class="w-full rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20">
@@ -38,6 +33,20 @@
                         </select>
                         @error('status') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                     </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Registration Start</label>
+                        <input type="date" name="registration_start" value="{{ old('registration_start') }}" required class="w-full rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20">
+                        @error('registration_start') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Registration End</label>
+                        <input type="date" name="registration_end" value="{{ old('registration_end') }}" required class="w-full rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20">
+                        @error('registration_end') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                    </div>
+                    <p class="col-span-2 text-[11px] text-gray-500">Youths can register only between these dates.</p>
                 </div>
 
                 <div>
@@ -60,7 +69,7 @@
 
         <!-- Projects List -->
         <div class="xl:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-            <h3 class="font-bold text-gray-800 mb-6 border-b pb-2">Archived & Active Projects</h3>
+            <h3 class="font-bold text-gray-800 mb-4 border-b pb-2 text-base sm:text-lg">Archived & Active Projects</h3>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
@@ -76,7 +85,8 @@
                         @forelse($projects as $project)
                             <tr class="hover:bg-gray-50">
                                 <td class="px-4 py-3">
-                                    <img src="{{ asset($project->image_path) }}" alt="{{ $project->title }}" class="w-16 h-16 object-cover rounded shadow-sm">
+                                    <img src="{{ asset($project->image_path) }}" alt="{{ $project->title }}"
+                                        class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded shadow-sm">
                                 </td>
                                 <td class="px-4 py-3">
                                     <p class="font-bold text-gray-900">{{ $project->title }}</p>
@@ -90,15 +100,26 @@
                                         {{ $project->status == 'upcoming' ? 'bg-amber-100 text-amber-700' : '' }}">
                                         {{ $project->status }}
                                     </span>
+                                    <p class="text-[10px] text-gray-500 mt-1">
+                                        <i class="fas fa-clock mr-1"></i>{{ $project->registrationWindowLabel() }}
+                                    </p>
+                                    <p class="text-[10px] text-gray-500 mt-0.5">
+                                        <i class="fas fa-user-check mr-1"></i>{{ $project->attended_count }} of {{ $project->registrations_count }} attended
+                                    </p>
                                 </td>
-                                <td class="px-4 py-3 text-right flex flex-col sm:flex-row justify-end gap-2">
+                                <td class="px-4 py-3 text-right">
+                                    <div class="flex flex-col sm:flex-row sm:justify-end gap-2">
+                                    <a href="{{ route('admin.events.registrations', $project) }}" class="px-3 py-1.5 bg-gray-800 text-white rounded hover:bg-black text-xs font-bold transition text-center">
+                                        <i class="fas fa-users mr-1"></i>{{ $project->registrations_count }} Registered
+                                    </a>
                                     <a href="{{ route('admin.projects.edit', $project) }}" class="px-3 py-1.5 bg-amber-100 text-amber-700 rounded hover:bg-amber-200 text-xs font-bold transition text-center">Edit</a>
 
                                     <form action="{{ route('admin.projects.destroy', $project) }}" method="POST" onsubmit="return confirm('Delete this project and its photo forever?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="w-full sm:w-auto px-3 py-1.5 bg-red-100 text-red-700 rounded hover:bg-red-200 text-xs font-bold transition text-center">Delete</button>
+                                        <button type="submit" class="w-full px-3 py-1.5 bg-red-100 text-red-700 rounded hover:bg-red-200 text-xs font-bold transition text-center">Delete</button>
                                     </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

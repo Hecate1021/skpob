@@ -11,7 +11,12 @@ class ProjectController extends Controller
 {
     public function index()
     {
-        $projects = Project::orderBy('event_date', 'desc')->get();
+        $projects = Project::withCount([
+                'registrations',
+                'registrations as attended_count' => fn ($query) => $query->where('status', 'attended'),
+            ])
+            ->orderBy('event_date', 'desc')
+            ->get();
         return view('admin.projects.index', compact('projects'));
     }
 
@@ -21,6 +26,8 @@ class ProjectController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'event_date' => 'required|date',
+            'registration_start' => 'required|date',
+            'registration_end' => 'required|date|after_or_equal:registration_start',
             'status' => 'required|in:upcoming,ongoing,completed',
             'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
@@ -37,6 +44,8 @@ class ProjectController extends Controller
             'title' => $request->title,
             'description' => $request->description,
             'event_date' => $request->event_date,
+            'registration_start' => $request->registration_start,
+            'registration_end' => $request->registration_end,
             'status' => $request->status,
             'image_path' => $imagePath,
         ]);
@@ -55,11 +64,13 @@ class ProjectController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'event_date' => 'required|date',
+            'registration_start' => 'required|date',
+            'registration_end' => 'required|date|after_or_equal:registration_start',
             'status' => 'required|in:upcoming,ongoing,completed',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
 
-        $project->fill($request->only(['title', 'description', 'event_date', 'status']));
+        $project->fill($request->only(['title', 'description', 'event_date', 'registration_start', 'registration_end', 'status']));
 
         if ($request->hasFile('image')) {
             // Delete old image

@@ -3,7 +3,7 @@
 
 
     <div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat bg-fixed" style="background-image: url('{{ asset('images/sk.png') }}');">
-   <img src="{{ asset('images/sk.png') }}" alt="Barangay Background" class="w-full h-full object-cover">
+   <img src="{{ asset('images/sk.png') }}" alt="Youth activity in Barangay Poblacion, Lake Sebu" class="w-full h-full object-cover">
 
 
     <div class="absolute inset-0 bg-gradient-to-br from-sk-darkgreen/95 to-sk-green/85"></div>
@@ -38,7 +38,7 @@
         <div class="md:w-1/2 hidden md:block fade-in-up delay-200 relative">
             <div class="relative w-full aspect-square max-w-lg mx-auto">
                 <div class="absolute inset-0 bg-sk-yellow rounded-3xl transform rotate-6 opacity-50 transition-transform hover:rotate-12 duration-500"></div>
-                <img src="{{ asset('images/sk.png') }}" alt="Youth Community" class="absolute inset-0 w-full h-full object-cover bg-white rounded-3xl shadow-2xl border-4 border-white transform transition-transform hover:-translate-y-2 duration-500 z-10">
+                <img src="{{ asset('images/sk.png') }}" alt="Sangguniang Kabataan youth community of Barangay Poblacion" class="absolute inset-0 w-full h-full object-cover bg-white rounded-3xl shadow-2xl border-4 border-white transform transition-transform hover:-translate-y-2 duration-500 z-10">
                 <!-- Floating badge -->
                 <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl z-20 flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
                     <div class="bg-sk-green p-3 rounded-full text-white">

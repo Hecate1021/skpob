@@ -1,30 +1,17 @@
 @extends('layouts.app')
 
-@section('content')
-@if(session('success'))
-        <div id="toast-success" class="fixed top-5 right-5 z-[200] flex items-center w-full max-w-xs p-4 mb-4 text-gray-500 bg-white rounded-lg shadow-lg border-l-4 border-[#00a651] transition-opacity duration-500" role="alert">
-            <div class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-green-500 bg-green-100 rounded-lg">
-                <i class="fas fa-check"></i>
-            </div>
-            <div class="ml-3 text-sm font-normal">{{ session('success') }}</div>
-            <button type="button" class="ml-auto -mx-1.5 -my-1.5 bg-white text-gray-400 hover:text-gray-900 rounded-lg focus:ring-2 focus:ring-gray-300 p-1.5 hover:bg-gray-100 inline-flex items-center justify-center h-8 w-8" onclick="document.getElementById('toast-success').remove();">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
+@section('title', 'SK Barangay Poblacion | Youth Council, Events and SK ID')
+@section('meta_description', 'Official portal of the Sangguniang Kabataan of Barangay Poblacion, Lake Sebu. See youth events, register online, get your SK ID and read public documents.')
+@section('canonical', route('landing'))
 
-        <!-- Auto-hide script -->
-        <script>
-            setTimeout(function() {
-                const toast = document.getElementById('toast-success');
-                if (toast) {
-                    // Fade out
-                    toast.style.opacity = '0';
-                    // Remove from DOM after fade completes (500ms)
-                    setTimeout(() => toast.remove(), 500);
-                }
-            }, 5000); // 5000 milliseconds = 5 seconds
-        </script>
-    @endif
+@push('structured_data')
+    <script type="application/ld+json">
+        {!! \App\Support\StructuredData::toJson(\App\Support\StructuredData::eventList($projects)) !!}
+    </script>
+@endpush
+
+@section('content')
+    <x-flash />
 
     <!-- Navbar -->
     @include('landing.partials.navbar')

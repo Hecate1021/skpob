@@ -1,23 +1,26 @@
 @extends('layouts.user')
 
-@section('header_title', 'Profile Settings')
+@section('header_title', 'Settings')
+@section('header_subtitle', 'Manage your ID details, login and password.')
 
 @section('content')
-    <!-- Status Messages -->
-    @if(session('success') || session('status') === 'profile-updated' || session('status') === 'password-updated')
-        <div class="bg-emerald-100 border-l-4 border-emerald-500 text-emerald-800 p-4 mb-8 rounded shadow-sm flex items-center">
-            <i class="fas fa-check-circle mr-2 text-emerald-600"></i>
-            {{ session('success') ?? 'Settings updated successfully.' }}
-        </div>
-    @endif
+    {{-- Settings quick navigation --}}
+    <div class="flex gap-2 overflow-x-auto pb-1 mb-6 -mx-1 px-1">
+        <a href="#id-details"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 text-sm font-bold text-gray-700 hover:border-sk-green hover:text-sk-green transition-colors">
+            <i class="fas fa-id-card"></i> ID Details
+        </a>
+        <a href="#credentials"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 text-sm font-bold text-gray-700 hover:border-sk-green hover:text-sk-green transition-colors">
+            <i class="fas fa-user-shield"></i> Login
+        </a>
+        <a href="#password"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 text-sm font-bold text-gray-700 hover:border-sk-green hover:text-sk-green transition-colors">
+            <i class="fas fa-key"></i> Password
+        </a>
+    </div>
 
-    @if(session('error'))
-        <div class="bg-red-100 border-l-4 border-red-500 text-red-800 p-4 mb-8 rounded shadow-sm">
-            {{ session('error') }}
-        </div>
-    @endif
-
-    <div class="space-y-10">
+    <div class="space-y-8">
 
         <!-- SK ID DETAILS UPDATE SECTION (Social Media Profile Style) -->
         @php
@@ -25,7 +28,7 @@
         @endphp
 
         @if($skId)
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div id="id-details" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden scroll-mt-24">
 
             <!-- Social Media "Cover Photo" Banner -->
             <div class="h-36 bg-gradient-to-r from-sk-darkgreen to-sk-green relative">
@@ -176,7 +179,7 @@
         @endif
 
         <!-- ACCOUNT CREDENTIALS SECTION -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div id="credentials" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden scroll-mt-24">
             <div class="p-6 md:p-8">
                 <div class="border-b border-gray-100 pb-5 mb-8">
                     <h2 class="text-xl font-bold text-gray-900 flex items-center gap-2">
@@ -215,7 +218,7 @@
         </div>
 
         <!-- PASSWORD SECTION -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div id="password" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden scroll-mt-24">
             <div class="p-6 md:p-8">
                 <div class="border-b border-gray-100 pb-5 mb-8">
                     <h2 class="text-xl font-bold text-gray-900 flex items-center gap-2">

@@ -53,7 +53,17 @@ class User extends Authenticatable
         ];
     }
 
-    public function isAdmin()
+    public function eventRegistrations()
+{
+    return $this->hasMany(EventRegistration::class);
+}
+
+public function latestSkIdRequest()
+{
+    return $this->hasOne(SkIdRequest::class)->latestOfMany();
+}
+
+public function isAdmin()
 {
     return $this->role === 'admin';
 }

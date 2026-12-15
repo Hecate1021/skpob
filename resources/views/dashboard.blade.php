@@ -1,19 +1,52 @@
 @extends('layouts.user')
 
-@section('header_title', 'My ID Request')
+@section('header_title', 'My Dashboard')
+@section('header_subtitle', 'Your digital SK ID, joined events and account settings in one place.')
 
 @section('content')
-    <!-- Success/Error Messages -->
-    @if (session('success'))
-        <div class="bg-emerald-100 border-l-4 border-sk-green text-emerald-800 p-4 mb-6 rounded shadow-sm">
-            {{ session('success') }}
-        </div>
-    @endif
-    @if (session('error'))
-        <div class="bg-red-100 border-l-4 border-red-500 text-red-800 p-4 mb-6 rounded shadow-sm">
-            {{ session('error') }}
-        </div>
-    @endif
+    {{-- Quick Access --}}
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <a href="{{ route('events.my') }}"
+            class="bg-white rounded-2xl border border-gray-100 shadow-sm p-3.5 sm:p-4 flex items-center gap-3 hover:border-sk-green hover:shadow-md transition-all group">
+            <span
+                class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 text-sk-green flex items-center justify-center text-lg group-hover:bg-sk-green group-hover:text-white transition-colors"><i
+                    class="fas fa-calendar-check"></i></span>
+            <span class="min-w-0">
+                <span class="block text-[10px] uppercase tracking-wider text-gray-500 font-bold">Events</span>
+                <span class="block text-sm font-bold text-gray-900 leading-tight">My Events</span>
+            </span>
+        </a>
+        <a href="{{ route('profile.edit') }}"
+            class="bg-white rounded-2xl border border-gray-100 shadow-sm p-3.5 sm:p-4 flex items-center gap-3 hover:border-sk-green hover:shadow-md transition-all group">
+            <span
+                class="w-10 h-10 shrink-0 rounded-xl bg-gray-100 text-gray-600 flex items-center justify-center text-lg group-hover:bg-gray-800 group-hover:text-white transition-colors"><i
+                    class="fas fa-gear"></i></span>
+            <span class="min-w-0">
+                <span class="block text-[10px] uppercase tracking-wider text-gray-500 font-bold">Account</span>
+                <span class="block text-sm font-bold text-gray-900 leading-tight">Settings</span>
+            </span>
+        </a>
+        <a href="{{ route('landing') }}#projects"
+            class="bg-white rounded-2xl border border-gray-100 shadow-sm p-3.5 sm:p-4 flex items-center gap-3 hover:border-sk-green hover:shadow-md transition-all group">
+            <span
+                class="w-10 h-10 shrink-0 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg group-hover:bg-amber-500 group-hover:text-white transition-colors"><i
+                    class="fas fa-calendar-plus"></i></span>
+            <span class="min-w-0">
+                <span class="block text-[10px] uppercase tracking-wider text-gray-500 font-bold">Discover</span>
+                <span class="block text-sm font-bold text-gray-900 leading-tight">Join Events</span>
+            </span>
+        </a>
+        <a href="{{ route('landing') }}#disclosure"
+            class="bg-white rounded-2xl border border-gray-100 shadow-sm p-3.5 sm:p-4 flex items-center gap-3 hover:border-sk-green hover:shadow-md transition-all group">
+            <span
+                class="w-10 h-10 shrink-0 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg group-hover:bg-blue-600 group-hover:text-white transition-colors"><i
+                    class="fas fa-folder-open"></i></span>
+            <span class="min-w-0">
+                <span class="block text-[10px] uppercase tracking-wider text-gray-500 font-bold">Public</span>
+                <span class="block text-sm font-bold text-gray-900 leading-tight">Documents</span>
+            </span>
+        </a>
+    </div>
 
     <!-- CONDITION 1: Pending Status -->
     @if ($skId && $skId->status === 'pending')
@@ -41,7 +74,7 @@
     @elseif($skId && in_array($skId->status, ['approved', 'printed']))
         @php
             // Generate the ID Number matching the image format (e.g., SKPOB-26-0001)
-            $idNumber = 'SKPOB-' . $skId->created_at->format('y') . '-' . str_pad($skId->id, 4, '0', STR_PAD_LEFT);
+            $idNumber = $skId->idNumber();
 
             // Calculate Expiration Date (3 years validity)
             $expireText = $skId->created_at->format('F, Y') . ' - ' . $skId->created_at->addYears(3)->format('Y');
@@ -57,7 +90,9 @@
 
 
                 <!-- Digital ID Cards Container -->
-                <div id="printable-id-cards" class="flex flex-col gap-8 items-center mt-6 overflow-x-auto pb-4 w-full">
+                <p class="text-center text-xs text-gray-500 font-semibold mb-2">Front and back of your ID card</p>
+
+                <div id="printable-id-cards" class="flex flex-col gap-8 items-center mt-4 w-full">
 
                     <!-- ================= FRONT CARD ================= -->
                     <div style="width: 450px; min-width: 450px; max-width: 450px; height: 285px; min-height: 285px; max-height: 285px;"
@@ -274,6 +309,23 @@
 
 
     <style>
+        /* Fit the fixed-size ID cards on small screens */
+        @media (max-width: 420px) {
+            #printable-id-cards>div {
+                transform: scale(0.70);
+                transform-origin: top center;
+                margin-bottom: -78px;
+            }
+        }
+
+        @media (min-width: 421px) and (max-width: 540px) {
+            #printable-id-cards>div {
+                transform: scale(0.84);
+                transform-origin: top center;
+                margin-bottom: -40px;
+            }
+        }
+
         @media print {
 
             /* Hide headers, footers, and margins injected by the browser */

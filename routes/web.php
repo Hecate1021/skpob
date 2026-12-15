@@ -14,6 +14,10 @@ use App\Http\Controllers\Admin\AdminController;
 // Loads the SK Landing Page you built
 Route::get('/', [App\Http\Controllers\LandingPageController::class, 'index'])->name('landing');
 Route::get('/all-projects', [App\Http\Controllers\LandingPageController::class, 'projects'])->name('projects.all');
+
+// SEO files
+Route::get('/sitemap.xml', [App\Http\Controllers\LandingPageController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [App\Http\Controllers\LandingPageController::class, 'robots'])->name('robots');
 Route::post('/suggestions', [App\Http\Controllers\SuggestionController::class, 'store'])->name('suggestions.store');
 /*
 |--------------------------------------------------------------------------
@@ -37,6 +41,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/sk-id/submit', [App\Http\Controllers\User\SkIdController::class, 'store'])->name('sk_id.store');
 Route::put('/sk-id/update', [App\Http\Controllers\User\SkIdController::class, 'update'])->name('sk_id.update'); // NEW
 Route::post('/sk-id/replace', [App\Http\Controllers\User\SkIdController::class, 'requestReplacement'])->name('sk_id.replace');
+
+    // Event registration (login is required)
+    Route::get('/my-events', [App\Http\Controllers\User\EventRegistrationController::class, 'index'])->name('events.my');
+    Route::post('/events/{project}/register', [App\Http\Controllers\User\EventRegistrationController::class, 'store'])->name('events.register');
 
     // Profile management (Provided by Laravel Breeze)
     Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
@@ -76,7 +84,12 @@ Route::get('/projects', [App\Http\Controllers\Admin\ProjectController::class, 'i
 Route::post('/projects', [App\Http\Controllers\Admin\ProjectController::class, 'store'])->name('projects.store');
 Route::get('/projects/{project}/edit', [App\Http\Controllers\Admin\ProjectController::class, 'edit'])->name('projects.edit');
 Route::put('/projects/{project}', [App\Http\Controllers\Admin\ProjectController::class, 'update'])->name('projects.update');
-Route::delete('/projects/{project}', [App\Http\Controllers\Admin\ProjectController::class, 'destroy'])->name('projects.destroy');
+    Route::delete('/projects/{project}', [App\Http\Controllers\Admin\ProjectController::class, 'destroy'])->name('projects.destroy');
+
+    // Event registrations & attendance
+    Route::get('/events/{project}/registrations', [App\Http\Controllers\Admin\EventRegistrationController::class, 'index'])->name('events.registrations');
+    Route::post('/events/{project}/attendance', [App\Http\Controllers\Admin\EventRegistrationController::class, 'mark'])->name('events.attendance');
+    Route::put('/events/{project}/registrations/{registration}', [App\Http\Controllers\Admin\EventRegistrationController::class, 'update'])->name('events.registrations.update');
 
 Route::get('/admin/youth-registry', [\App\Http\Controllers\Admin\YouthRegistryController::class, 'index'])->name('youth_registry');
 Route::get('/admin/suggestions', [App\Http\Controllers\SuggestionController::class, 'index'])->name('suggestions');

@@ -70,23 +70,24 @@
 </div>
 
 <!-- Project Details Modal Overlay -->
-<div id="project-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 sm:p-6 md:p-12">
+<div id="project-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-2 sm:p-6 md:p-12">
     <!-- Backdrop -->
     <div class="absolute inset-0 bg-gray-900/80 backdrop-blur-sm transition-opacity" id="project-backdrop"></div>
 
     <!-- Modal Content Box -->
-    <div class="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[90vh] animate-modal">
+    <div class="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[94dvh] sm:max-h-[90vh] animate-modal">
         <!-- Floating Close Button -->
-        <button type="button" id="close-project-btn" class="absolute top-4 right-4 z-20 w-10 h-10 bg-white border border-gray-200 text-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-gray-100 hover:text-red-500 transition-colors focus:outline-none">
-            <i class="fas fa-times text-xl"></i>
+        <button type="button" id="close-project-btn"
+            class="absolute top-3 right-3 z-20 w-10 h-10 bg-white/95 border border-gray-200 text-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-gray-100 hover:text-red-500 transition-colors focus:outline-none">
+            <i class="fas fa-times text-lg"></i>
         </button>
 
         <!-- flex-row with a forced minimum height so short text doesn't crush the modal -->
-        <div class="overflow-y-auto flex-grow flex flex-col md:flex-row min-h-[450px]">
+        <div class="overflow-y-auto flex-grow flex flex-col md:flex-row">
 
             <!-- Image Section (50% width on desktop) -->
-            <div class="md:w-1/2 h-64 md:h-auto relative bg-gray-50 flex-shrink-0 border-b md:border-b-0 md:border-r border-gray-200">
-                <img id="project-modal-image" src="" alt="Project Image" class="absolute inset-0 w-full h-full object-contain p-4">
+            <div class="md:w-1/2 h-44 sm:h-60 md:h-auto relative bg-gray-50 flex-shrink-0 border-b md:border-b-0 md:border-r border-gray-200">
+                <img id="project-modal-image" src="" alt="Project Image" class="absolute inset-0 w-full h-full object-contain p-3 sm:p-4">
 
                 <!-- Fallback icon if no image -->
                 <div id="project-modal-no-image" class="absolute inset-0 flex items-center justify-center text-gray-300 hidden">
@@ -95,8 +96,8 @@
             </div>
 
             <!-- Content Section (50% width on desktop, vertically centered) -->
-            <div class="p-8 md:p-10 md:w-1/2 flex flex-col justify-center">
-                <div class="flex items-center gap-3 mb-6">
+            <div class="p-5 sm:p-8 md:p-10 md:w-1/2 flex flex-col justify-center">
+                <div class="flex flex-wrap items-center gap-3 mb-4 sm:mb-6">
                     <span id="project-modal-status" class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm text-white"></span>
                     <div class="flex items-center text-sm text-gray-500 font-semibold">
                         <i class="far fa-calendar-alt text-sk-green mr-2"></i>
@@ -104,10 +105,81 @@
                     </div>
                 </div>
 
-                <h3 id="project-modal-title" class="font-bold text-gray-900 text-2xl md:text-3xl leading-tight mb-6"></h3>
+                <h3 id="project-modal-title" class="font-bold text-gray-900 text-xl sm:text-2xl md:text-3xl leading-tight mb-4 sm:mb-6"></h3>
 
-                <p id="project-modal-desc" class="text-gray-600 text-base leading-relaxed whitespace-pre-wrap overflow-y-auto max-h-[250px] pr-2 custom-scrollbar"></p>
+                <p id="project-modal-desc"
+                    class="text-gray-600 text-sm sm:text-base leading-relaxed whitespace-pre-wrap overflow-y-auto max-h-[160px] sm:max-h-[240px] pr-2 custom-scrollbar"></p>
+
+                <!-- Event Registration Block -->
+                <div class="mt-5 pt-4 border-t border-gray-100">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Event Registration</h4>
+                    <p id="project-modal-reg-window" class="text-sm font-bold text-gray-800"></p>
+
+                    <form id="project-modal-reg-form" method="POST" action="" class="mt-3 hidden">
+                        @csrf
+                        <button type="submit"
+                            class="w-full py-3.5 px-4 bg-sk-green text-white font-bold text-sm sm:text-base rounded-xl hover:bg-sk-darkgreen transition-colors shadow-sm
+                                flex items-center justify-center gap-2">
+                            <i class="fas fa-check-circle"></i> Register for this Event
+                        </button>
+                    </form>
+
+                    <p id="project-modal-reg-login" class="hidden mt-3 text-sm text-gray-600">
+                        <i class="fas fa-lock mr-1 text-gray-400"></i> You must log in to register.
+                        <a href="{{ route('login') }}" class="font-bold text-sk-green hover:underline">Log in or create an account</a>
+                    </p>
+
+                    <p id="project-modal-reg-registered" class="hidden mt-3 text-sm font-bold text-emerald-600">
+                        <i class="fas fa-check-circle mr-1"></i> You are already registered for this event.
+                    </p>
+
+                    <p id="project-modal-reg-closed" class="hidden mt-3 text-sm font-bold text-red-500">
+                        <i class="fas fa-lock mr-1"></i> Registration for this event is closed.
+                    </p>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+    // Fill the registration block each time a project modal opens
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.read-more-btn');
+        if (!button) return;
+
+        const isOpen = button.dataset.regOpen === '1';
+        const isRegistered = button.dataset.regRegistered === '1';
+        const isLoggedIn = button.dataset.regAuth === '1';
+        const windowLabel = button.dataset.regWindow || '';
+        const action = button.dataset.regAction || '';
+
+        const windowEl = document.getElementById('project-modal-reg-window');
+        const form = document.getElementById('project-modal-reg-form');
+        const loginNote = document.getElementById('project-modal-reg-login');
+        const registeredNote = document.getElementById('project-modal-reg-registered');
+        const closedNote = document.getElementById('project-modal-reg-closed');
+
+        if (!windowEl || !form) return;
+
+        windowEl.textContent = windowLabel ? ('Registration: ' + windowLabel) : 'No registration period set for this event.';
+
+        form.classList.add('hidden');
+        loginNote.classList.add('hidden');
+        registeredNote.classList.add('hidden');
+        closedNote.classList.add('hidden');
+
+        if (isRegistered) {
+            registeredNote.classList.remove('hidden');
+        } else if (!isOpen) {
+            closedNote.classList.remove('hidden');
+        } else if (!isLoggedIn) {
+            loginNote.classList.remove('hidden');
+        } else if (action) {
+            form.action = action;
+            form.classList.remove('hidden');
+        } else {
+            closedNote.classList.remove('hidden');
+        }
+    });
+</script>

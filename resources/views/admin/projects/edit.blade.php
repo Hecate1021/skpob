@@ -37,6 +37,20 @@
                 </div>
             </div>
 
+            <div class="grid grid-cols-2 gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Registration Start</label>
+                    <input type="date" name="registration_start" value="{{ old('registration_start', $project->registration_start?->format('Y-m-d')) }}" required class="w-full rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20">
+                    @error('registration_start') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Registration End</label>
+                    <input type="date" name="registration_end" value="{{ old('registration_end', $project->registration_end?->format('Y-m-d')) }}" required class="w-full rounded-md border-gray-300 focus:border-sk-green focus:ring focus:ring-sk-green/20">
+                    @error('registration_end') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                </div>
+                <p class="col-span-2 text-[11px] text-gray-500">Youths can register only between these dates.</p>
+            </div>
+
             <div class="p-4 bg-gray-50 rounded-lg border border-gray-200 flex gap-6 items-center">
                 @if($project->image_path)
                     <img src="{{ asset($project->image_path) }}" alt="Current Photo" class="w-32 h-32 object-cover rounded-lg shadow-sm border border-gray-300">

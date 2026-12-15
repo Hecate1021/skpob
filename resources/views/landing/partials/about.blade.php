@@ -5,7 +5,7 @@
             <!-- Image Side -->
             <div class="lg:w-1/2 relative group">
                 <div class="absolute inset-0 bg-sk-green rounded-3xl transform -rotate-3 scale-105 opacity-20 transition-transform group-hover:rotate-0 duration-500"></div>
-                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="SK Meeting" class="relative z-10 rounded-3xl shadow-xl w-full object-cover h-[500px]">
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Sangguniang Kabataan meeting with the youth of Barangay Poblacion" loading="lazy" decoding="async" class="relative z-10 rounded-3xl shadow-xl w-full object-cover h-[500px]">
             </div>
 
             <!-- Text Side -->
