@@ -5,11 +5,9 @@
 <div id="selection-modal"
     class="fixed inset-0 z-[90] hidden flex items-center justify-center p-4">
 
-    <!-- Backdrop -->
     <div class="absolute inset-0 bg-gray-900/80 backdrop-blur-sm transition-opacity"
         id="selection-backdrop"></div>
 
-    <!-- Modal Content -->
     <div class="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl
         flex flex-col overflow-hidden animate-modal max-h-[90vh]">
 
@@ -27,10 +25,7 @@
                         class="font-bold text-gray-800 text-xl leading-tight">
                         Document List
                     </h3>
-
-                    <p class="text-sm text-gray-500">
-                        Select a file to view
-                    </p>
+                    <p class="text-sm text-gray-500">Select a file to view</p>
                 </div>
             </div>
 
@@ -38,21 +33,18 @@
                 class="text-gray-500 hover:text-red-500 transition-colors
                 w-10 h-10 flex items-center justify-center rounded-full
                 hover:bg-gray-200 focus:outline-none shrink-0">
-
                 <i class="fas fa-times text-2xl"></i>
             </button>
         </div>
 
         <!-- Body -->
         <div class="flex-grow p-6 overflow-y-auto bg-gray-50">
-
             <div id="doc-list-container"
                 class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
                 <!-- Documents injected dynamically -->
-
             </div>
         </div>
+
     </div>
 </div>
 
@@ -63,11 +55,9 @@
 <div id="pdf-modal"
     class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 md:p-10 lg:p-20">
 
-    <!-- Backdrop -->
     <div class="absolute inset-0 bg-gray-900/90 backdrop-blur-sm transition-opacity"
         id="modal-backdrop"></div>
 
-    <!-- Modal Content -->
     <div class="relative w-full h-full bg-white rounded-2xl shadow-2xl
         flex flex-col overflow-hidden animate-modal">
 
@@ -87,7 +77,6 @@
 
                 <div class="w-8 h-8 rounded bg-red-100 text-red-600
                     flex items-center justify-center shrink-0">
-
                     <i class="fas fa-file-pdf"></i>
                 </div>
 
@@ -96,11 +85,9 @@
                         class="font-bold text-gray-800 leading-tight truncate">
                         Document Viewer
                     </h3>
-
-                    <p class="text-xs text-gray-500">
-                        PDF Document
-                    </p>
+                    <p class="text-xs text-gray-500">PDF Document</p>
                 </div>
+
             </div>
 
             <button type="button" id="close-modal-btn"
@@ -115,17 +102,13 @@
         <!-- PDF Body -->
         <div class="flex-grow w-full h-full relative bg-gray-200">
 
-            <!-- Loading Message -->
             <div class="absolute inset-0 flex items-center justify-center text-gray-400">
-
                 <div class="flex flex-col items-center">
                     <i class="fas fa-spinner fa-spin text-3xl mb-2"></i>
                     <p>Loading PDF...</p>
                 </div>
-
             </div>
 
-            <!-- PDF iframe -->
             <iframe src=""
                 class="absolute inset-0 w-full h-full z-10 border-0">
             </iframe>
@@ -136,54 +119,62 @@
 
 
 <!-- =========================================================
-     PROJECT DETAILS MODAL - EXPANDED VERSION
+     PROJECT DETAILS MODAL
+     FIXED HEIGHT + FIXED IMAGE + SCROLLABLE DESCRIPTION
+     + BOTTOM-POSITIONED REGISTRATION
 ========================================================= -->
 <div id="project-modal"
-    class="fixed inset-0 z-[100] hidden flex items-center justify-center p-0 sm:p-2">
+    class="fixed inset-0 z-[100] hidden flex items-center justify-center p-2 sm:p-4">
 
     <!-- Backdrop -->
     <div class="absolute inset-0 bg-gray-900/80 backdrop-blur-sm transition-opacity"
         id="project-backdrop"></div>
 
 
-    <!-- EXPANDED MODAL CONTAINER -->
-    <div class="relative w-full max-w-[1500px] h-[100dvh] sm:h-[calc(100dvh-1rem)]
-        bg-white sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-modal">
+    <!-- MAIN MODAL CONTAINER -->
+    <div class="relative w-full max-w-[1400px]
+        h-[96dvh] sm:h-[92dvh] max-h-[950px]
+        bg-white rounded-xl sm:rounded-2xl
+        shadow-2xl flex flex-col overflow-hidden animate-modal">
 
 
-        <!-- Floating Close Button -->
+        <!-- Close Button -->
         <button type="button" id="close-project-btn"
-            class="absolute top-3 right-3 z-30 w-10 h-10
-            bg-white/95 border border-gray-200 text-gray-800 rounded-full
-            flex items-center justify-center shadow-lg
-            hover:bg-gray-100 hover:text-red-500 transition-colors
-            focus:outline-none">
+            class="absolute top-3 right-3 z-30
+            w-10 h-10 bg-white/95 border border-gray-200
+            text-gray-800 rounded-full flex items-center justify-center
+            shadow-lg hover:bg-gray-100 hover:text-red-500
+            transition-colors focus:outline-none">
 
             <i class="fas fa-times text-lg"></i>
         </button>
 
 
-        <!-- MAIN CONTENT -->
-        <div class="min-h-0 flex-grow flex flex-col md:flex-row overflow-y-auto">
+        <!-- MAIN TWO-COLUMN LAYOUT -->
+        <div class="flex flex-col md:flex-row flex-1 min-h-0 overflow-hidden">
 
 
             <!-- =================================================
-                 IMAGE SECTION (40%)
+                 LEFT SIDE: FIXED IMAGE PANEL (40%)
             ================================================== -->
-            <div class="relative w-full md:w-2/5
-                h-56 sm:h-72 md:h-auto
-                flex-shrink-0 bg-gray-50
+            <div class="relative w-full md:w-[40%]
+                h-[210px] sm:h-[250px] md:h-full
+                shrink-0 bg-gray-50
                 border-b md:border-b-0 md:border-r border-gray-200">
+
 
                 <!-- Project Image -->
                 <img id="project-modal-image"
                     src=""
                     alt="Project Image"
-                    class="absolute inset-0 w-full h-full object-contain p-4 sm:p-6">
+                    class="absolute inset-0 w-full h-full
+                    object-contain p-4 sm:p-6">
 
-                <!-- Fallback Image Icon -->
+
+                <!-- Fallback Image -->
                 <div id="project-modal-no-image"
-                    class="absolute inset-0 flex items-center justify-center text-gray-300 hidden">
+                    class="absolute inset-0 flex items-center justify-center
+                    text-gray-300 hidden">
 
                     <i class="fas fa-image text-5xl"></i>
 
@@ -194,55 +185,81 @@
 
 
             <!-- =================================================
-                 DESCRIPTION SECTION (60%)
+                 RIGHT SIDE: PROJECT INFORMATION (60%)
             ================================================== -->
-            <div class="w-full md:w-3/5 p-6 sm:p-8 md:p-10
-                flex flex-col justify-start">
+            <div class="relative w-full md:w-[60%]
+                flex-1 min-h-0 h-full
+                flex flex-col overflow-hidden
+                bg-white">
 
 
-                <!-- STATUS AND DATE -->
-                <div class="flex flex-wrap items-center gap-3 mb-5 sm:mb-7">
+                <!-- =============================================
+                     FIXED TOP SECTION
+                ============================================== -->
+                <div class="shrink-0 p-5 sm:p-7 md:p-9 pb-4">
 
-                    <span id="project-modal-status"
-                        class="px-3 py-1 text-[10px] font-bold uppercase
-                        tracking-wider rounded-full shadow-sm text-white">
-                    </span>
+                    <!-- Status and Date -->
+                    <div class="flex flex-wrap items-center gap-3 mb-4">
 
-                    <div class="flex items-center text-sm text-gray-500 font-semibold">
+                        <span id="project-modal-status"
+                            class="px-3 py-1 text-[10px] font-bold
+                            uppercase tracking-wider rounded-full
+                            shadow-sm text-white">
+                        </span>
 
-                        <i class="far fa-calendar-alt text-sk-green mr-2"></i>
+                        <div class="flex items-center text-sm
+                            text-gray-500 font-semibold">
 
-                        <span id="project-modal-date"></span>
+                            <i class="far fa-calendar-alt text-sk-green mr-2"></i>
+
+                            <span id="project-modal-date"></span>
+
+                        </div>
 
                     </div>
+
+
+                    <!-- Project Title -->
+                    <h3 id="project-modal-title"
+                        class="font-bold text-gray-900
+                        text-xl sm:text-2xl md:text-3xl
+                        leading-tight pr-10">
+                    </h3>
+
                 </div>
 
 
 
-                <!-- PROJECT TITLE -->
-                <h3 id="project-modal-title"
-                    class="font-bold text-gray-900
-                    text-xl sm:text-2xl md:text-3xl
-                    leading-tight mb-5 sm:mb-7 pr-8">
-                </h3>
+                <!-- =============================================
+                     SCROLLABLE DESCRIPTION SECTION
+                     Expands when short, scrolls when long.
+                ============================================== -->
+                <div class="flex-1 min-h-0 overflow-y-auto
+                    overscroll-contain px-5 sm:px-7 md:px-9
+                    pb-5">
+
+                    <p id="project-modal-desc"
+                        class="text-gray-700 text-sm sm:text-[15px]
+                        leading-relaxed whitespace-pre-wrap
+                        break-words">
+                    </p>
+
+                </div>
 
 
 
-                <!-- PROJECT DESCRIPTION -->
-                <!-- No internal scrollbar or maximum height -->
-                <p id="project-modal-desc"
-                    class="text-gray-700 text-sm sm:text-[15px]
-                    leading-[1.45] whitespace-pre-wrap break-words">
-                </p>
-
-
-
-                <!-- =================================================
-                     EVENT REGISTRATION BLOCK
-                ================================================== -->
+                <!-- =============================================
+                     FIXED BOTTOM REGISTRATION SECTION
+                     Always remains visible.
+                ============================================== -->
                 <div id="project-modal-reg-block"
-                    class="mt-7 pt-5 border-t border-gray-100">
+                    class="shrink-0 mt-auto bg-white
+                    border-t border-gray-200
+                    px-5 py-4 sm:px-7 md:px-9 sm:py-5
+                    shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
 
+
+                    <!-- Registration Heading -->
                     <h4 class="text-xs font-bold uppercase
                         tracking-wider text-gray-400 mb-2">
 
@@ -253,23 +270,25 @@
 
                     <!-- Registration Window -->
                     <p id="project-modal-reg-window"
-                        class="text-sm font-bold text-gray-800">
+                        class="text-sm font-bold text-gray-800 mb-3">
                     </p>
 
 
 
-                    <!-- Registration Form -->
+                    <!-- REGISTER BUTTON -->
                     <form id="project-modal-reg-form"
                         method="POST"
                         action=""
-                        class="mt-3 hidden">
+                        class="hidden">
 
                         @csrf
 
                         <button type="submit"
-                            class="w-full py-3.5 px-4 bg-sk-green text-white
-                            font-bold text-sm sm:text-base rounded-xl
-                            hover:bg-sk-darkgreen transition-colors shadow-sm
+                            class="w-full py-3.5 px-4
+                            bg-sk-green text-white
+                            font-bold text-sm sm:text-base
+                            rounded-xl hover:bg-sk-darkgreen
+                            transition-colors shadow-sm
                             flex items-center justify-center gap-2">
 
                             <i class="fas fa-check-circle"></i>
@@ -277,13 +296,14 @@
                             Register for this Event
 
                         </button>
+
                     </form>
 
 
 
-                    <!-- Login Notice -->
+                    <!-- LOGIN NOTICE -->
                     <p id="project-modal-reg-login"
-                        class="hidden mt-3 text-sm text-gray-600">
+                        class="hidden text-sm text-gray-600">
 
                         <i class="fas fa-lock mr-1 text-gray-400"></i>
 
@@ -295,13 +315,14 @@
                             Log in or create an account
 
                         </a>
+
                     </p>
 
 
 
-                    <!-- Already Registered -->
+                    <!-- ALREADY REGISTERED -->
                     <p id="project-modal-reg-registered"
-                        class="hidden mt-3 text-sm font-bold text-emerald-600">
+                        class="hidden text-sm font-bold text-emerald-600">
 
                         <i class="fas fa-check-circle mr-1"></i>
 
@@ -311,9 +332,9 @@
 
 
 
-                    <!-- Registration Closed -->
+                    <!-- REGISTRATION CLOSED -->
                     <p id="project-modal-reg-closed"
-                        class="hidden mt-3 text-sm font-bold text-red-500">
+                        class="hidden text-sm font-bold text-red-500">
 
                         <i class="fas fa-lock mr-1"></i>
 
@@ -337,93 +358,94 @@
 ========================================================= -->
 <script>
 
-    // Fill the registration block each time a project modal opens
-    document.addEventListener('click', function (event) {
+document.addEventListener('click', function (event) {
 
-        const button = event.target.closest('.read-more-btn');
+    const button = event.target.closest('.read-more-btn');
 
-        if (!button) return;
-
-
-        const isOpen = button.dataset.regOpen === '1';
-
-        const isRegistered = button.dataset.regRegistered === '1';
-
-        const isLoggedIn = button.dataset.regAuth === '1';
-
-        const windowLabel = button.dataset.regWindow || '';
-
-        const action = button.dataset.regAction || '';
+    if (!button) return;
 
 
-        const windowEl = document.getElementById('project-modal-reg-window');
+    // Registration data
+    const isOpen = button.dataset.regOpen === '1';
 
-        const form = document.getElementById('project-modal-reg-form');
+    const isRegistered = button.dataset.regRegistered === '1';
 
-        const loginNote = document.getElementById('project-modal-reg-login');
+    const isLoggedIn = button.dataset.regAuth === '1';
 
-        const registeredNote = document.getElementById('project-modal-reg-registered');
+    const windowLabel = button.dataset.regWindow || '';
 
-        const closedNote = document.getElementById('project-modal-reg-closed');
-
-        const regBlock = document.getElementById('project-modal-reg-block');
-
-
-        if (!windowEl || !form) return;
+    const action = button.dataset.regAction || '';
 
 
-        // Hide registration block for completed events
-        if (regBlock) {
+    // Modal elements
+    const windowEl = document.getElementById('project-modal-reg-window');
 
-            regBlock.classList.toggle(
-                'hidden',
-                button.dataset.status === 'completed'
-            );
+    const form = document.getElementById('project-modal-reg-form');
 
-        }
+    const loginNote = document.getElementById('project-modal-reg-login');
 
+    const registeredNote = document.getElementById('project-modal-reg-registered');
 
-        // Display registration period
-        windowEl.textContent = windowLabel
-            ? ('Registration: ' + windowLabel)
-            : 'No registration period set for this event.';
+    const closedNote = document.getElementById('project-modal-reg-closed');
+
+    const regBlock = document.getElementById('project-modal-reg-block');
 
 
-        // Reset registration notices
-        form.classList.add('hidden');
-
-        loginNote.classList.add('hidden');
-
-        registeredNote.classList.add('hidden');
-
-        closedNote.classList.add('hidden');
+    if (!windowEl || !form) return;
 
 
-        // Determine registration status
-        if (isRegistered) {
+    // Hide registration section for completed events
+    if (regBlock) {
 
-            registeredNote.classList.remove('hidden');
+        regBlock.classList.toggle(
+            'hidden',
+            button.dataset.status === 'completed'
+        );
 
-        } else if (!isOpen) {
+    }
 
-            closedNote.classList.remove('hidden');
 
-        } else if (!isLoggedIn) {
+    // Registration period
+    windowEl.textContent = windowLabel
+        ? ('Registration: ' + windowLabel)
+        : 'No registration period set for this event.';
 
-            loginNote.classList.remove('hidden');
 
-        } else if (action) {
+    // Reset all registration states
+    form.classList.add('hidden');
 
-            form.action = action;
+    loginNote.classList.add('hidden');
 
-            form.classList.remove('hidden');
+    registeredNote.classList.add('hidden');
 
-        } else {
+    closedNote.classList.add('hidden');
 
-            closedNote.classList.remove('hidden');
 
-        }
+    // Determine registration status
+    if (isRegistered) {
 
-    });
+        registeredNote.classList.remove('hidden');
+
+    } else if (!isOpen) {
+
+        closedNote.classList.remove('hidden');
+
+    } else if (!isLoggedIn) {
+
+        loginNote.classList.remove('hidden');
+
+    } else if (action) {
+
+        form.action = action;
+
+        form.classList.remove('hidden');
+
+    } else {
+
+        closedNote.classList.remove('hidden');
+
+    }
+
+});
 
 </script>
