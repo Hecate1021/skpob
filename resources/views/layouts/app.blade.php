@@ -44,9 +44,15 @@
     <meta name="twitter:description" content="{{ $seoDescription }}">
     <meta name="twitter:image" content="{{ $seoImage }}">
 
-    <!-- Icons -->
-    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
+   <!-- Website Favicon -->
+<link rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="{{ asset('images/logo.png') }}">
+
+<link rel="apple-touch-icon"
+      sizes="180x180"
+      href="{{ asset('images/logo.png') }}">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
